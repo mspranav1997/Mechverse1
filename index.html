@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  CEMP MECHANICAL EVENT CENTRE — OFFICIAL SINGLE-FILE WEBSITE
+  =============================================================================
+  IMPORTANT: Keep this `index.html` file in the EXACT SAME FOLDER as these
+  5 unmodified image files so all logos and the poster display locally:
+    1. cape_logo.png                    (CAPE Kerala CE Alappuzha Crest)
+    2. Mech_asso_logo.jpg               (Mechanical Engineering Association Logo)
+    3. Alleppey Motor Show Logo_4.png   (Alleppey Motor Show Logo)
+    4. Mechverse_logo.png               (MECHVERSE Glowing Wordmark)
+    5. Painting_competition_poster.jpg  (AMS Drawing & Painting Competition 2026-27 Poster)
+    6. 6f2c9cc4.jpg                     (Faded BG: Alleppey Motor Show)
+    7. id-50d9-3-image.jpg              (Faded BG: Auto Expo & Stunt Zone)
+    8. my_file_02ed0a_7.jpg             (Faded BG: Mechverse Tech Fest)
+    9. Alleppey Motor Show 2027.png     (Official AMS 2027 Date Announcement Poster)
+
+  If viewed without local files (e.g., in a preview sandbox), every <img>
+  uses an automatic `onerror` + `.logo-fallback` guard to display sleek
+  Orbitron badges instead of broken image icons.
+  =============================================================================
+-->
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEMP Mechanical Event Centre | Alleppey Motor Show</title>
+
+  <!-- Google Fonts: Orbitron, Barlow Condensed, Barlow -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0E13',
+            darkSlate: '#141A22',
+            mechOrange: '#FF6A2B',
+            raceCrimson: '#E11D38',
+            luxGold: '#FFCC1F',
+          },
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            sub: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['Barlow', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --obsidian: #0B0E13;
+      --slate: #141A22;
+      --orange: #FF6A2B;
+      --crimson: #E11D38;
+      --gold: #FFCC1F;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--obsidian);
+      color: #F1F5F9;
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 106, 43, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(225, 29, 56, 0.08), transparent 35%),
+        radial-gradient(circle at 50% 80%, rgba(255, 204, 31, 0.05), transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Glassmorphism panel */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(20, 26, 34, 0.82), rgba(11, 14, 19, 0.88));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Neon glowing button with metallic sheen */
+    .metallic-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #FF6A2B 0%, #E11D38 100%);
+      box-shadow: 0 8px 25px rgba(255, 106, 43, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .metallic-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+    }
+    .metallic-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 106, 43, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .metallic-btn:hover::after {
+      left: 160%;
+    }
+
+    /* Hazard stripe divider */
+    .hazard-divider {
+      height: 6px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #FFCC1F,
+        #FFCC1F 14px,
+        #0B0E13 14px,
+        #0B0E13 28px
+      );
+      opacity: 0.7;
+    }
+
+    /* Text glow */
+    .glow-orange {
+      text-shadow: 0 0 24px rgba(255, 106, 43, 0.45);
+    }
+    .glow-gold {
+      text-shadow: 0 0 20px rgba(255, 204, 31, 0.4);
+    }
+
+    /* 3D tilt hover card */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tilt-card:hover {
+      border-color: rgba(255, 204, 31, 0.45);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6), 0 0 24px rgba(255, 106, 43, 0.14);
+    }
+
+    /* Verbatim logo & image guards: zero cropping, zero distortion, zero filters */
+    .brand-logo-verbatim {
+      object-fit: contain;
+      max-width: 100%;
+      max-height: 100%;
+      filter: none;
+      transform: none;
+    }
+
+    /* Fallback badge styling when local file is unavailable */
+    .logo-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 204, 31, 0.45);
+      background: linear-gradient(135deg, rgba(20, 26, 34, 0.96), rgba(11, 14, 19, 0.96));
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Live ember background canvas */
+    #ember-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle pulse badge */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.25); }
+    }
+    .pulse-dot {
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.25s ease;
+    }
+    .modal-backdrop.active .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0E13; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#FF6A2B, #E11D38);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mechOrange selection:text-white">
+
+  <!-- Background Floating Ember Particle Canvas -->
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+  <!-- Foreground Wrapper -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- TOP ANNOUNCEMENT BAR (No countdown timer) -->
+    <a
+      href="#painting"
+      class="block w-full bg-gradient-to-r from-raceCrimson via-mechOrange to-raceCrimson text-white text-xs sm:text-sm font-sub font-semibold tracking-wider uppercase py-2 px-4 text-center hover:brightness-110 transition"
+    >
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <span class="inline-flex items-center gap-1.5 bg-obsidian/90 text-luxGold font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full border border-luxGold/40">
+          <span class="w-1.5 h-1.5 rounded-full bg-luxGold pulse-dot"></span>
+          NEW
+        </span>
+        <span>AMS Drawing &amp; Painting Competition (7th Edition) &mdash; 30 December 2026, Mechanical Engineering Block</span>
+        <span class="underline decoration-luxGold underline-offset-4 text-luxGold font-bold">See details and register</span>
+      </div>
+    </a>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+        <!-- Brand Logos (exact unchanged filenames + fallback badges) -->
+        <a href="#home" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <!-- CAPE College Crest -->
+          <div class="h-11 w-11 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 p-1">
+            <img
+              src="cape_logo_1.png"
+              alt="CAPE Kerala CE Alappuzha Crest"
+              class="h-full w-full brand-logo-verbatim"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="logo-fallback h-full w-full text-[9px] text-luxGold">CAPE</div>
+          </div>
+
+          <!-- Mechanical Engineering Association Logo -->
+          <div class="h-11 w-11 hidden sm:flex items-center justify-center rounded-xl bg-white/5 border border-white/10 p-1">
+            <img
+              src="Mech_asso_logo.png"
+              alt="Mechanical Engineering Association Logo"
+              class="h-full w-full brand-logo-verbatim"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="logo-fallback h-full w-full text-[9px] text-mechOrange">MEA</div>
+          </div>
+
+          <!-- Alleppey Motor Show Logo Switcher Pill -->
+          <div class="hidden md:flex items-center h-11 px-2 rounded-xl bg-white/5 border border-luxGold/35">
+            <img
+              src="Alleppey_Motor_Show_Logo_1.png"
+              alt="Alleppey Motor Show Logo"
+              class="h-9 w-auto brand-logo-verbatim"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="logo-fallback px-2.5 py-1 text-[9px] text-luxGold">AMS</div>
+          </div>
+
+          <div class="flex flex-col leading-none border-l border-white/15 pl-3">
+            <span class="font-display font-black text-base lg:text-lg tracking-widest text-white group-hover:text-mechOrange transition">CEMP</span>
+            <span class="font-sub font-semibold text-[10px] lg:text-xs tracking-[0.2em] text-luxGold uppercase">Mechanical Event Centre</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-6 font-sub font-semibold text-sm uppercase tracking-[0.14em] text-slate-300">
+          <a href="#home" class="hover:text-mechOrange transition">Home</a>
+          <a href="#painting" class="hover:text-luxGold transition">Painting 7th Ed</a>
+          <a href="#events" class="hover:text-mechOrange transition">Events</a>
+          <a href="#motorshow" class="hover:text-luxGold transition">Motor Show</a>
+          <a href="#mechverse" class="hover:text-mechOrange transition">Mechverse</a>
+          <a href="#about" class="hover:text-luxGold transition">About</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3">
+          <a
+            href="https://forms.gle/vy7yrgb2y4WMCVdT7" target="_blank" rel="noopener"
+            class="metallic-btn inline-block text-center px-4 sm:px-5 py-2.5 rounded-xl font-display font-bold text-[11px] uppercase tracking-widest text-white whitespace-nowrap"
+          >
+            Register Now
+          </a>
+
+          <!-- Mobile menu button -->
+          <button
+            id="mobileMenuBtn"
+            class="xl:hidden w-10 h-10 rounded-xl glass-panel border border-white/15 flex items-center justify-center text-white"
+            aria-label="Toggle Menu"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden xl:hidden border-t border-white/10 bg-obsidian/95 backdrop-blur-lg">
+        <div class="px-4 py-4 flex flex-col gap-3 font-sub font-semibold text-base uppercase tracking-widest text-slate-200">
+          <a href="#home" class="py-1 hover:text-mechOrange transition">Home</a>
+          <a href="#painting" class="py-1 hover:text-luxGold transition">Painting Competition (7th Ed)</a>
+          <a href="#events" class="py-1 hover:text-mechOrange transition">Events</a>
+          <a href="#motorshow" class="py-1 hover:text-luxGold transition">Alleppey Motor Show</a>
+          <a href="#mechverse" class="py-1 hover:text-mechOrange transition">Mechverse</a>
+          <a href="#about" class="py-1 hover:text-luxGold transition">About</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative pt-14 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Left Column: Hero Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-darkSlate/90 border border-mechOrange/40 text-xs font-sub font-bold tracking-[0.2em] uppercase text-luxGold">
+              <span class="w-2 h-2 rounded-full bg-mechOrange pulse-dot"></span>
+              CAPE College of Engineering, Alappuzha
+            </div>
+
+            <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-white uppercase">
+              CEMP <span class="text-transparent bg-clip-text bg-gradient-to-r from-mechOrange via-luxGold to-raceCrimson glow-orange">Mechanical</span><br />
+              Event Centre
+            </h1>
+
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+              The official digital command centre for the <strong class="text-white">Mechanical Engineering Association</strong>. Experience the adrenaline of the <strong class="text-luxGold">Alleppey Motor Show</strong>, the flagship <strong class="text-mechOrange">AMS Drawing &amp; Painting Competition (7th Edition)</strong>, and the engineering legacy of <strong class="text-white">Mechverse</strong>.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="https://forms.gle/vy7yrgb2y4WMCVdT7" target="_blank" rel="noopener"
+                class="metallic-btn px-7 py-3.5 rounded-xl font-display font-black text-xs sm:text-sm uppercase tracking-widest text-white flex items-center gap-2"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+                </svg>
+                <span>Register Now</span>
+              </a>
+
+              <a
+                href="#painting"
+                class="px-7 py-3.5 rounded-xl glass-panel border border-white/20 hover:border-luxGold/60 font-sub font-bold text-base uppercase tracking-wider text-slate-100 transition flex items-center gap-2"
+              >
+                <svg class="w-4 h-4 text-luxGold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+                <span>View 7th Ed Poster</span>
+              </a>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="grid grid-cols-3 gap-4 pt-6 max-w-lg border-t border-white/10">
+              <div>
+                <div class="font-display font-black text-xl sm:text-2xl text-luxGold glow-gold">7th</div>
+                <div class="font-sub text-xs uppercase tracking-widest text-slate-400">AMS Edition</div>
+              </div>
+              <div>
+                <div class="font-display font-black text-xl sm:text-2xl text-mechOrange">5</div>
+                <div class="font-sub text-xs uppercase tracking-widest text-slate-400">Art Groups</div>
+              </div>
+              <div>
+                <div class="font-display font-black text-xl sm:text-2xl text-raceCrimson">30 Dec</div>
+                <div class="font-sub text-xs uppercase tracking-widest text-slate-400">2026 Event</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Futuristic AMS Showcase Card -->
+          <div class="lg:col-span-5">
+            <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-8 border border-luxGold/30 relative overflow-hidden">
+              <!-- Faded background photo -->
+              <img
+                src="6f2c9cc4.jpg"
+                alt="Alleppey Motor Show Background"
+                class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity pointer-events-none"
+                onerror="this.style.display='none';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/70 to-obsidian/95 pointer-events-none"></div>
+              <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-mechOrange/20 blur-3xl pointer-events-none"></div>
+              <div class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-raceCrimson/20 blur-3xl pointer-events-none"></div>
+
+              <div class="relative z-10 flex flex-col items-center text-center">
+                <span class="px-3 py-1 rounded-full bg-obsidian/80 border border-luxGold/40 font-sub font-bold text-xs tracking-[0.22em] text-luxGold uppercase mb-5">
+                  Presented By
+                </span>
+
+                <div class="w-full h-44 sm:h-52 rounded-2xl bg-obsidian/70 border border-white/10 p-4 flex items-center justify-center mb-6 relative overflow-hidden">
+                  <img
+                    src="Alleppey_Motor_Show_Logo_1.png"
+                    alt="Alleppey Motor Show Logo"
+                    class="w-full h-full brand-logo-verbatim relative z-10"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="logo-fallback w-full h-full text-luxGold text-lg px-4 relative z-10">
+                    ALLEPPEY MOTOR SHOW
+                  </div>
+                </div>
+
+                <h2 class="font-display font-bold text-lg text-white uppercase tracking-wider">
+                  AMS Drawing &amp; Painting Competition
+                </h2>
+                <p class="font-sub text-sm uppercase tracking-[0.2em] text-mechOrange mt-1">
+                  30 December 2026 &bull; Mechanical Engineering Block
+                </p>
+
+                <div class="w-full flex items-center justify-between text-xs font-sub uppercase tracking-widest text-slate-400 border-t border-white/10 pt-4 mt-5">
+                  <span>Alappuzha, Kerala</span>
+                  <span class="text-luxGold font-bold">Media Partner: Mathrubhumi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="hazard-divider"></div>
+
+    <!-- DEDICATED FLAGSHIP SHOWCASE: AMS DRAWING & PAINTING COMPETITION 2026-27 (7th EDITION) -->
+    <section id="painting" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-sub font-bold tracking-[0.25em] text-luxGold uppercase text-sm">Official 7th Edition Spotlight</span>
+          <h2 class="font-display font-black text-2xl sm:text-4xl text-white uppercase tracking-wide mt-2">
+            AMS Drawing &amp; Painting Competition <span class="text-mechOrange">2026-27</span>
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-darkSlate border border-luxGold/40 font-sub font-bold text-sm uppercase tracking-wider text-luxGold">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          Media Partner: Mathrubhumi
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 border border-mechOrange/30">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+          <!-- Official Poster (Clickable for Lightbox) -->
+          <div class="lg:col-span-5">
+            <div
+              onclick="openPosterModal()"
+              class="group relative rounded-2xl overflow-hidden bg-obsidian/90 border border-white/15 hover:border-luxGold/70 cursor-pointer transition shadow-2xl"
+              role="button"
+              tabindex="0"
+              aria-label="Open full-size official poster"
+            >
+              <div class="w-full aspect-[3/4] flex items-center justify-center p-2 bg-obsidian">
+                <img
+                  src="Painting_competition_poster_1.jpeg"
+                  alt="Official AMS Drawing & Painting Competition 2026-27 (7th Edition) Poster"
+                  class="w-full h-full brand-logo-verbatim"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="logo-fallback w-full h-full flex-col gap-2 px-6 py-10 text-luxGold text-base">
+                  <span class="text-xs text-mechOrange tracking-[0.2em]">7TH EDITION</span>
+                  <span>POSTER</span>
+                  <span class="text-[10px] text-slate-400 font-sans tracking-normal">Painting_competition_poster.jpg</span>
+                </div>
+              </div>
+              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-obsidian via-obsidian/80 to-transparent p-4 flex items-center justify-between">
+                <span class="font-sub font-bold text-xs uppercase tracking-widest text-luxGold">Click to view full poster</span>
+                <svg class="w-5 h-5 text-white group-hover:text-mechOrange transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Official Competition Details -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <p class="font-sub text-sm uppercase tracking-[0.2em] text-mechOrange font-bold">
+                CAPE College of Engineering, Alappuzha &bull; Mechanical Engineering Association
+              </p>
+              <h3 class="font-display font-black text-xl sm:text-2xl text-white uppercase mt-1">
+                School Level Competition <span class="text-slate-400 text-base font-sub tracking-widest">(&amp; College in Group 5)</span>
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
+                Presented by <strong class="text-luxGold">Alleppey Motor Show</strong>. Showcase your artistic talent on campus across five curated age and academic categories.
+              </p>
+            </div>
+
+            <!-- Date & Venue Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-mechOrange/15 border border-mechOrange/40 flex items-center justify-center text-mechOrange shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-sub text-xs uppercase tracking-widest text-slate-400">Event Date</div>
+                  <div class="font-display font-bold text-sm sm:text-base text-white">30 December 2026</div>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-luxGold/15 border border-luxGold/40 flex items-center justify-center text-luxGold shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-sub text-xs uppercase tracking-widest text-slate-400">Venue</div>
+                  <div class="font-display font-bold text-sm sm:text-base text-white">Mechanical Engineering Block</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 Official Groups -->
+            <div>
+              <h4 class="font-display font-bold text-xs uppercase tracking-[0.2em] text-luxGold mb-3">
+                Competition Groups &amp; Categories
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-xl bg-obsidian/75 border border-white/10 hover:border-mechOrange/50 transition">
+                  <div class="font-display font-black text-xs text-mechOrange uppercase">Group 1</div>
+                  <div class="font-sub font-bold text-base text-white mt-0.5">LKG and UKG</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-obsidian/75 border border-white/10 hover:border-mechOrange/50 transition">
+                  <div class="font-display font-black text-xs text-mechOrange uppercase">Group 2</div>
+                  <div class="font-sub font-bold text-base text-white mt-0.5">Classes 1, 2, &amp; 3</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-obsidian/75 border border-white/10 hover:border-mechOrange/50 transition">
+                  <div class="font-display font-black text-xs text-mechOrange uppercase">Group 3</div>
+                  <div class="font-sub font-bold text-base text-white mt-0.5">Classes 4, 5, 6, &amp; 7</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-obsidian/75 border border-white/10 hover:border-mechOrange/50 transition">
+                  <div class="font-display font-black text-xs text-mechOrange uppercase">Group 4</div>
+                  <div class="font-sub font-bold text-base text-white mt-0.5">Classes 8, 9, &amp; 10</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-obsidian/75 border border-luxGold/40 sm:col-span-2 lg:col-span-2">
+                  <div class="font-display font-black text-xs text-luxGold uppercase">Group 5</div>
+                  <div class="font-sub font-bold text-base text-white mt-0.5">Classes 11, 12 &amp; College Students</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Online Pass Button -->
+            <div class="pt-2">
+              <a
+                href="https://forms.gle/vy7yrgb2y4WMCVdT7" target="_blank" rel="noopener"
+                class="metallic-btn block sm:inline-block text-center w-full sm:w-auto px-8 py-4 rounded-xl font-display font-black text-xs sm:text-sm uppercase tracking-widest text-white"
+              >
+                Register Online
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="hazard-divider"></div>
+
+    <!-- SIGNATURE EVENTS GRID -->
+    <section id="events" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="font-sub font-bold tracking-[0.25em] text-mechOrange uppercase text-sm">Signature Lineup</span>
+        <h2 class="font-display font-black text-2xl sm:text-4xl text-white uppercase tracking-wide mt-2">
+          Featured <span class="text-luxGold">Events</span>
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          From precision automotive art to high-voltage mechanical showcases—explore the core arenas of CEMP.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+
+        <!-- Card 1: AMS Drawing & Painting Competition -->
+        <article class="tilt-card glass-panel rounded-3xl overflow-hidden flex flex-col border border-white/10">
+          <div class="p-4 pb-0">
+            <div
+              onclick="openPosterModal()"
+              class="h-44 rounded-2xl bg-obsidian/80 border border-white/10 p-2 flex items-center justify-center cursor-pointer overflow-hidden"
+            >
+              <img
+                src="Painting_competition_poster_1.jpeg"
+                alt="AMS Drawing & Painting Competition Poster"
+                class="h-full w-auto brand-logo-verbatim"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span class="logo-fallback px-4 py-2 text-luxGold text-xs">POSTER &bull; 7TH ED</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="font-sub font-bold text-xs uppercase tracking-[0.2em] text-luxGold">Flagship Art Arena</span>
+            <h3 class="font-display font-black text-lg text-white uppercase mt-1">
+              AMS Drawing &amp; Painting Competition
+            </h3>
+            <p class="text-slate-400 text-sm mt-2 flex-1">
+              7th Edition presented by Alleppey Motor Show. Five groups spanning LKG/UKG, school grades, and college students.
+            </p>
+            <div class="flex items-center justify-between text-xs font-sub uppercase tracking-wider text-slate-400 border-t border-white/10 pt-4 mt-5 mb-4">
+              <span>30 Dec 2026</span>
+              <span class="text-mechOrange font-bold">Mech Block</span>
+            </div>
+            <a
+              href="https://forms.gle/vy7yrgb2y4WMCVdT7" target="_blank" rel="noopener"
+              class="metallic-btn block text-center w-full py-3 rounded-xl font-display font-bold text-xs uppercase tracking-widest text-white"
+            >
+              Register Event
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: Mechverse Tech Fest -->
+        <article class="tilt-card glass-panel rounded-3xl overflow-hidden flex flex-col border border-white/10">
+          <div class="p-4 pb-0">
+            <div class="relative h-44 rounded-2xl bg-obsidian/80 border border-white/10 p-5 flex items-center justify-center overflow-hidden">
+              <img
+                src="my_file_02ed0a_7.jpg"
+                alt="Mechverse Exhibition Background"
+                class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity pointer-events-none"
+                onerror="this.style.display='none';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/55 to-obsidian/75 pointer-events-none"></div>
+              <img
+                src="Mechverse_logo_1.png"
+                alt="MECHVERSE Logo"
+                class="relative z-10 max-h-16 w-auto brand-logo-verbatim"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span class="relative z-10 logo-fallback px-4 py-2 text-mechOrange text-sm">MECHVERSE</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="font-sub font-bold text-xs uppercase tracking-[0.2em] text-mechOrange">Technical Fest</span>
+            <h3 class="font-display font-black text-lg text-white uppercase mt-1">
+              Mechverse Tech Fest
+            </h3>
+            <p class="text-slate-400 text-sm mt-2 flex-1">
+              Robotics arenas, CAD modeling sprints, 3D printing demos, and powertrain teardowns built by future engineers.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: Auto Expo & Stunt Zone -->
+        <article class="tilt-card glass-panel rounded-3xl overflow-hidden flex flex-col border border-white/10">
+          <div class="p-4 pb-0">
+            <div class="relative h-44 rounded-2xl bg-obsidian/80 border border-white/10 p-4 flex items-center justify-center overflow-hidden">
+              <img
+                src="id-50d9-3-image.jpg"
+                alt="Auto Expo & Stunt Zone Background"
+                class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-luminosity pointer-events-none"
+                onerror="this.style.display='none';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/55 to-obsidian/75 pointer-events-none"></div>
+              <img
+                src="Alleppey_Motor_Show_Logo_1.png"
+                alt="Alleppey Motor Show Logo"
+                class="relative z-10 max-h-36 w-auto brand-logo-verbatim"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span class="relative z-10 logo-fallback px-4 py-2 text-luxGold text-xs">AUTO EXPO &amp; STUNT ZONE</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="font-sub font-bold text-xs uppercase tracking-[0.2em] text-raceCrimson">Adrenaline Zone</span>
+            <h3 class="font-display font-black text-lg text-white uppercase mt-1">
+              Auto Expo &amp; Stunt Zone
+            </h3>
+            <p class="text-slate-400 text-sm mt-2 flex-1">
+              Exotic supercars, custom motorcycles, vintage classics, and live stunt performances under stadium lights.
+            </p>
+            <div class="border-t border-white/10 pt-4 mt-5">
+              <div class="flex items-center justify-between text-xs font-sub uppercase tracking-wider mb-4">
+                <span class="text-slate-400">Date</span>
+                <span class="text-raceCrimson font-bold">March 2027</span>
+              </div>
+              <div class="font-sub text-xs uppercase tracking-wider text-slate-400 mb-3">Main Events</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full border border-raceCrimson/40 bg-raceCrimson/10 text-[11px] font-sub font-semibold uppercase tracking-wider text-slate-200">Supercars &amp; Classics</span>
+                <span class="px-3 py-1 rounded-full border border-raceCrimson/40 bg-raceCrimson/10 text-[11px] font-sub font-semibold uppercase tracking-wider text-slate-200">Live Stunt Arena</span>
+                <span class="px-3 py-1 rounded-full border border-raceCrimson/40 bg-raceCrimson/10 text-[11px] font-sub font-semibold uppercase tracking-wider text-slate-200">7th Ed Art Contest</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="hazard-divider"></div>
+
+    <!-- ALLEPPEY MOTOR SHOW FLAGSHIP SPOTLIGHT -->
+    <section id="motorshow" class="pt-20 lg:pt-28 pb-8 lg:pb-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-luxGold/25 relative overflow-hidden">
+        <!-- Faded background photo for spotlight banner -->
+        <img
+          src="6f2c9cc4.jpg"
+          alt="Alleppey Motor Show Arena"
+          class="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-luminosity pointer-events-none"
+          onerror="this.style.display='none';"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian/95 via-obsidian/80 to-obsidian/90 pointer-events-none"></div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 text-center lg:text-left">
+            <span class="font-sub font-bold tracking-[0.25em] text-luxGold uppercase text-sm inline-flex items-center gap-2">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 3l2.9 6.26L22 10.27l-5 4.87 1.18 6.88L12 18.77l-6.18 3.25L7 15.14l-5-4.87 7.1-1.01L12 3z" />
+              </svg>
+              <span>Flagship Spotlight</span>
+            </span>
+            <div class="my-5 flex justify-center lg:justify-start">
+              <div class="inline-flex items-center justify-center rounded-2xl bg-obsidian/70 border border-luxGold/35 p-3">
+                <img
+                  src="Alleppey_Motor_Show_Logo_1.png"
+                  alt="Alleppey Motor Show Logo"
+                  class="max-h-32 w-auto brand-logo-verbatim"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="logo-fallback px-6 py-4 text-luxGold text-base border-luxGold/60">ALLEPPEY MOTOR SHOW</div>
+              </div>
+            </div>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Hosted at CEMP Mechanical Event Centre, Alleppey Motor Show unites supercars, classic restorations, custom builds, live stunt arenas, and the <strong class="text-white">AMS Drawing &amp; Painting Competition (7th Edition) on 30 December 2026</strong>.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-obsidian/70 border border-white/10">
+              <div class="font-display font-bold text-luxGold text-lg">Supercars &amp; Classics</div>
+              <p class="text-slate-400 text-sm mt-1">Curated showcase of high-performance exotics, vintage icons, and tuned street builds.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian/70 border border-white/10">
+              <div class="font-display font-bold text-mechOrange text-lg">Live Stunt Arena</div>
+              <p class="text-slate-400 text-sm mt-1">Professional freestyle riders, smoke displays, and precision burnout exhibitions.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian/70 border border-white/10">
+              <div class="font-display font-bold text-raceCrimson text-lg">7th Ed Art Contest</div>
+              <p class="text-slate-400 text-sm mt-1">School &amp; college drawing and painting competition with Mathrubhumi as media partner.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian/70 border border-white/10">
+              <div class="font-display font-bold text-white text-lg">Campus Hospitality</div>
+              <p class="text-slate-400 text-sm mt-1">Dedicated paddock zones, student coordinators, and guided access at CE Alappuzha.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- OFFICIAL AMS 2027 DATE ANNOUNCEMENT POSTER CARD -->
+        <div class="relative z-10 mt-8 pt-8 border-t border-white/10">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-luxGold/35">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+
+              <!-- Clickable Poster -->
+              <div class="lg:col-span-4">
+                <div
+                  onclick="openAmsPosterModal()"
+                  class="group relative rounded-2xl overflow-hidden bg-obsidian border border-white/15 hover:border-luxGold/70 cursor-pointer transition shadow-2xl"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Open full-size Alleppey Motor Show 2027 poster"
+                >
+                  <div class="w-full aspect-[4/5] flex items-center justify-center p-2 bg-obsidian">
+                    <img
+                      src="Alleppey Motor Show 2027.png"
+                      alt="Official Alleppey Motor Show 2027 Poster"
+                      class="w-full h-full brand-logo-verbatim"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="logo-fallback w-full h-full flex-col gap-2 px-4 py-8 text-luxGold text-sm">
+                      <span class="text-xs text-mechOrange tracking-[0.2em]">OFFICIAL POSTER</span>
+                      <span>AMS 2027</span>
+                      <span class="text-[10px] text-slate-400 font-sans tracking-normal">Alleppey Motor Show 2027.png</span>
+                    </div>
+                  </div>
+                  <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-obsidian via-obsidian/80 to-transparent p-3 flex items-center justify-between">
+                    <span class="font-sub font-bold text-xs uppercase tracking-widest text-luxGold">Click to view full poster</span>
+                    <svg class="w-4 h-4 text-white group-hover:text-mechOrange transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Official Announcement Details -->
+              <div class="lg:col-span-8 space-y-5 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-obsidian/80 border border-luxGold/40 text-xs font-sub font-bold uppercase tracking-[0.2em] text-luxGold">
+                  <span class="w-2 h-2 rounded-full bg-luxGold pulse-dot"></span>
+                  Official Date Announcement
+                </div>
+
+                <div>
+                  <p class="font-sub text-xs sm:text-sm uppercase tracking-[0.2em] text-mechOrange font-bold">
+                    CAPE College of Engineering, Alappuzha &bull; Mechanical Engineering Association Presents
+                  </p>
+                  <h3 class="font-display font-black text-2xl sm:text-3xl text-white uppercase mt-1 tracking-wide">
+                    Alleppey Motor Show <span class="text-luxGold glow-gold">2027</span>
+                  </h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10 flex items-center gap-3.5 text-left">
+                    <div class="w-11 h-11 rounded-xl bg-mechOrange/15 border border-mechOrange/40 flex items-center justify-center text-mechOrange shrink-0">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="font-sub text-xs uppercase tracking-widest text-slate-400">Official Dates</div>
+                      <div class="font-display font-bold text-sm sm:text-base text-white">13 &amp; 14 March 2027</div>
+                    </div>
+                  </div>
+
+                  <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10 flex items-center gap-3.5 text-left">
+                    <div class="w-11 h-11 rounded-xl bg-luxGold/15 border border-luxGold/40 flex items-center justify-center text-luxGold shrink-0">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
+                        <circle cx="12" cy="11" r="2" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="font-sub text-xs uppercase tracking-widest text-slate-400">Venue</div>
+                      <div class="font-display font-bold text-xs sm:text-sm text-white">Recreation (Police Parade) Ground, Near Alappuzha Beach</div>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="font-sub font-semibold text-sm uppercase tracking-[0.22em] text-slate-300">
+                  You&rsquo;re Invited &mdash; See You at the Beach Ground
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT / INSTITUTIONAL BACKING -->
+    <section id="about" class="py-12 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl glass-panel border border-white/10 flex items-center gap-5">
+          <div class="h-16 w-16 shrink-0 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 p-1.5">
+            <img
+              src="cape_logo_1.png"
+              alt="CAPE Kerala CE Alappuzha Crest"
+              class="h-full w-full brand-logo-verbatim"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="logo-fallback h-full w-full text-[10px] text-luxGold">CAPE</div>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-white uppercase">CAPE Kerala &bull; CE Alappuzha</h3>
+            <p class="text-slate-400 text-sm mt-1">Institutional backing and engineering heritage powering campus-scale technical and automotive showcases.</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl glass-panel border border-white/10 flex items-center gap-5">
+          <div class="h-16 w-16 shrink-0 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 p-1.5">
+            <img
+              src="Mech_asso_logo.png"
+              alt="Mechanical Engineering Association Logo"
+              class="h-full w-full brand-logo-verbatim"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="logo-fallback h-full w-full text-[10px] text-mechOrange">MEA</div>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-white uppercase">Mechanical Engineering Association</h3>
+            <p class="text-slate-400 text-sm mt-1">Engage &bull; Enlight &bull; Empower &mdash; student-led execution across workshops, competitions, and paddock operations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hazard-divider"></div>
+
+    <!-- MECHVERSE ARCHIVE -->
+    <section id="mechverse" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <div class="h-12 sm:h-14 mb-3 flex items-center">
+            <img
+              src="Mechverse_logo_1.png"
+              alt="MECHVERSE Wordmark"
+              class="h-full w-auto brand-logo-verbatim"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span class="logo-fallback px-4 py-2 text-mechOrange text-xl">MECHVERSE</span>
+          </div>
+          <h2 class="font-display font-black text-2xl sm:text-4xl text-white uppercase tracking-wide">Past Mechverse Events</h2>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md">Highlights from previous editions of Mechverse&mdash;robotics arenas, CAD sprints, powertrain teardowns, and EV prototyping.</p>
+      </div>
+
+      <div class="space-y-12">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-2 h-2 rounded-full bg-mechOrange"></span>
+            <h3 class="font-display font-black text-xl sm:text-2xl text-white uppercase tracking-wide">Tech Events</h3>
+            <div class="flex-1 h-px bg-white/10"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <button type="button" onclick="openEventImg(this)" data-full="Mechverse_Auto_Quiz.png" data-title="Mechverse Auto Quiz" aria-label="View Mechverse Auto Quiz" class="group text-left glass-panel rounded-2xl p-3 border border-white/10 hover:border-mechOrange/60 transition">
+            <div class="rounded-xl overflow-hidden bg-obsidian">
+              <img src="Mechverse_Auto_Quiz.png" alt="Mechverse Auto Quiz" loading="lazy" class="w-full aspect-video object-cover block group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="font-display font-bold text-sm text-white uppercase tracking-wide mt-3 px-1">Auto Quiz</div>
+          </button>
+          <button type="button" onclick="openEventImg(this)" data-full="Mechverse_Drone_Workshop.png" data-title="Mechverse Drone Workshop" aria-label="View Mechverse Drone Workshop" class="group text-left glass-panel rounded-2xl p-3 border border-white/10 hover:border-mechOrange/60 transition">
+            <div class="rounded-xl overflow-hidden bg-obsidian">
+              <img src="Mechverse_Drone_Workshop.png" alt="Mechverse Drone Workshop" loading="lazy" class="w-full aspect-video object-cover block group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="font-display font-bold text-sm text-white uppercase tracking-wide mt-3 px-1">Drone Workshop</div>
+          </button>
+          <button type="button" onclick="openEventImg(this)" data-full="Neon_3D_Printing_Workshop-1_1.png" data-title="Mechverse 3D Printing Workshop" aria-label="View Mechverse 3D Printing Workshop" class="group text-left glass-panel rounded-2xl p-3 border border-white/10 hover:border-mechOrange/60 transition">
+            <div class="rounded-xl overflow-hidden bg-obsidian">
+              <img src="Neon_3D_Printing_Workshop-1_1.png" alt="Mechverse 3D Printing Workshop" loading="lazy" class="w-full aspect-video object-cover block group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="font-display font-bold text-sm text-white uppercase tracking-wide mt-3 px-1">3D Printing Workshop</div>
+          </button>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-2 h-2 rounded-full bg-luxGold"></span>
+            <h3 class="font-display font-black text-xl sm:text-2xl text-white uppercase tracking-wide">Non-Tech Events</h3>
+            <div class="flex-1 h-px bg-white/10"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <button type="button" onclick="openEventImg(this)" data-full="Neon_Mini_Militia_Tournament_Poster_1.png" data-title="Mechverse Mini Militia Tournament" aria-label="View Mechverse Mini Militia Tournament" class="group text-left glass-panel rounded-2xl p-3 border border-white/10 hover:border-luxGold/60 transition">
+            <div class="rounded-xl overflow-hidden bg-obsidian">
+              <img src="Neon_Mini_Militia_Tournament_Poster_1.png" alt="Mechverse Mini Militia Tournament" loading="lazy" class="w-full aspect-video object-cover block group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="font-display font-bold text-sm text-white uppercase tracking-wide mt-3 px-1">Mini Militia Tournament</div>
+          </button>
+          <button type="button" onclick="openEventImg(this)" data-full="Mechverse_Machspeed_Off-Road_Racing_1.png" data-title="Mechverse Machspeed Madness RC Off-Road Racing" aria-label="View Mechverse Machspeed Madness RC Off-Road Racing" class="group text-left glass-panel rounded-2xl p-3 border border-white/10 hover:border-luxGold/60 transition">
+            <div class="rounded-xl overflow-hidden bg-obsidian">
+              <img src="Mechverse_Machspeed_Off-Road_Racing_1.png" alt="Mechverse Machspeed Madness RC Off-Road Racing" loading="lazy" class="w-full aspect-video object-cover block group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="font-display font-bold text-sm text-white uppercase tracking-wide mt-3 px-1">Machspeed Madness</div>
+          </button>
+          <button type="button" onclick="openEventImg(this)" data-full="Neon_BGMI_Squad_Showdown_Map_1.png" data-title="Mechverse BGMI Squad Showdown" aria-label="View Mechverse BGMI Squad Showdown" class="group text-left glass-panel rounded-2xl p-3 border border-white/10 hover:border-luxGold/60 transition">
+            <div class="rounded-xl overflow-hidden bg-obsidian">
+              <img src="Neon_BGMI_Squad_Showdown_Map_1.png" alt="Mechverse BGMI Squad Showdown" loading="lazy" class="w-full aspect-video object-cover block group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="font-display font-bold text-sm text-white uppercase tracking-wide mt-3 px-1">BGMI Squad Showdown</div>
+          </button>
+          <button type="button" onclick="openEventImg(this)" data-full="Neon_Mechverse_Fitness_Challenge-6_1.png" data-title="Mechverse Fitness Challenge" aria-label="View Mechverse Fitness Challenge" class="group text-left glass-panel rounded-2xl p-3 border border-white/10 hover:border-luxGold/60 transition">
+            <div class="rounded-xl overflow-hidden bg-obsidian">
+              <img src="Neon_Mechverse_Fitness_Challenge-6_1.png" alt="Mechverse Fitness Challenge" loading="lazy" class="w-full aspect-video object-cover block group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="font-display font-bold text-sm text-white uppercase tracking-wide mt-3 px-1">Fitness Challenge</div>
+          </button>
+          <button type="button" onclick="openEventImg(this)" data-full="Neon_BGMI_Solo_Tournament_Poster-3_1.png" data-title="Mechverse BGMI Solo Tournament" aria-label="View Mechverse BGMI Solo Tournament" class="group text-left glass-panel rounded-2xl p-3 border border-white/10 hover:border-luxGold/60 transition">
+            <div class="rounded-xl overflow-hidden bg-obsidian">
+              <img src="Neon_BGMI_Solo_Tournament_Poster-3_1.png" alt="Mechverse BGMI Solo Tournament" loading="lazy" class="w-full aspect-video object-cover block group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="font-display font-bold text-sm text-white uppercase tracking-wide mt-3 px-1">BGMI Solo Tournament</div>
+          </button>
+          <button type="button" onclick="openEventImg(this)" data-full="Neon_En_Passant_Chess_Tournament-5_1.png" data-title="Mechverse En Passant Chess Tournament" aria-label="View Mechverse En Passant Chess Tournament" class="group text-left glass-panel rounded-2xl p-3 border border-white/10 hover:border-luxGold/60 transition">
+            <div class="rounded-xl overflow-hidden bg-obsidian">
+              <img src="Neon_En_Passant_Chess_Tournament-5_1.png" alt="Mechverse En Passant Chess Tournament" loading="lazy" class="w-full aspect-video object-cover block group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="font-display font-bold text-sm text-white uppercase tracking-wide mt-3 px-1">En Passant Chess Tournament</div>
+          </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAST ORGANISING TEAM -->
+    <section class="pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="font-sub font-bold tracking-[0.25em] text-luxGold uppercase text-sm">Leadership Legacy</span>
+        <h2 class="font-display font-black text-2xl sm:text-3xl text-white uppercase mt-1">Past Organising Team</h2>
+      </div>
+      <!-- Whole team photo -->
+      <figure class="max-w-5xl mx-auto">
+        <div class="glass-panel rounded-2xl border border-white/10 p-2 sm:p-3">
+          <img
+            src="mechverse_team.png"
+            alt="The Mechverse team together at CAPE"
+            loading="lazy"
+            class="w-full h-auto rounded-xl block"
+          />
+        </div>
+        <figcaption class="text-center font-sub text-xs sm:text-sm uppercase tracking-[0.25em] text-slate-400 mt-3">The Mechverse Team</figcaption>
+      </figure>
+
+      <!-- Special appreciation: main coordinators -->
+      <div class="max-w-3xl mx-auto mt-14">
+        <div class="text-center mb-8">
+          <span class="inline-flex items-center gap-2 font-sub font-bold tracking-[0.25em] text-luxGold uppercase text-sm">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
+            Special Appreciation
+          </span>
+          <h3 class="font-display font-black text-xl sm:text-2xl text-white uppercase mt-1">Our Main Coordinators</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 justify-items-center">
+          <div class="glass-panel rounded-2xl border border-luxGold/40 p-4 text-center w-full max-w-[250px]">
+            <img
+              src="madhav_main_coordinator2.png"
+              alt="Madhav Jayaprakash, Main Coordinator"
+              loading="lazy"
+              class="w-full h-auto rounded-xl block mx-auto"
+            />
+            <div class="font-sub font-bold text-xs uppercase tracking-[0.2em] text-luxGold mt-3">Main Coordinator</div>
+          </div>
+          <div class="glass-panel rounded-2xl border border-luxGold/40 p-4 text-center w-full max-w-[250px]">
+            <img
+              src="rishi_raj_main_coordinator1.png"
+              alt="Rishiraj R, Main Coordinator"
+              loading="lazy"
+              class="w-full h-auto rounded-xl block mx-auto"
+            />
+            <div class="font-sub font-bold text-xs uppercase tracking-[0.2em] text-luxGold mt-3">Main Coordinator</div>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl border border-white/10 p-6 sm:p-8 mt-8 text-center">
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            A heartfelt thank-you to <strong class="text-white">Madhav Jayaprakash</strong> and <strong class="text-white">Rishiraj R</strong>. Their vision, long hours and steady leadership turned a plan into a Mechverse the whole department is proud of. Thank you for leading from the front, lifting the team when it mattered, and setting a standard for everyone who follows.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto border-t border-white/10 bg-obsidian/95">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-lg bg-white/5 border border-white/10 p-1 flex items-center justify-center">
+            <img
+              src="cape_logo_1.png"
+              alt="CAPE Kerala CE Alappuzha"
+              class="h-full w-full brand-logo-verbatim"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span class="logo-fallback h-full w-full text-[8px] text-luxGold">CAPE</span>
+          </div>
+          <div class="h-10 w-10 rounded-lg bg-white/5 border border-white/10 p-1 flex items-center justify-center">
+            <img
+              src="Mech_asso_logo.png"
+              alt="Mechanical Engineering Association"
+              class="h-full w-full brand-logo-verbatim"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span class="logo-fallback h-full w-full text-[8px] text-mechOrange">MEA</span>
+          </div>
+          <div class="h-10 px-2 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
+            <img
+              src="Mechverse_logo_1.png"
+              alt="MECHVERSE"
+              class="h-6 w-auto brand-logo-verbatim"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span class="logo-fallback px-2 py-0.5 text-[9px] text-mechOrange">MECHVERSE</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 font-sub text-xs uppercase tracking-widest text-slate-400">
+          <a href="#home" class="hover:text-white transition">Home</a>
+          <a href="#painting" class="hover:text-luxGold transition">Painting 7th Ed</a>
+          <a href="#events" class="hover:text-mechOrange transition">Events</a>
+          <a href="#motorshow" class="hover:text-luxGold transition">Motor Show</a>
+          <a href="#mechverse" class="hover:text-mechOrange transition">Mechverse</a>
+        </div>
+
+        <div class="text-xs text-slate-500 text-center md:text-right">
+          &copy; 2026 CEMP Mechanical Event Centre &bull; CE Alappuzha
+        </div>
+      </div>
+      <!-- Instagram & Location -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 -mt-2 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 font-sub text-xs uppercase tracking-widest text-slate-300">
+        <a
+          href="https://www.instagram.com/p/Beaa1boHBjW/?srtk=d2tzemJva2llZHd4"
+          target="_blank" rel="noopener"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-luxGold/60 hover:text-white transition"
+        >
+          <svg class="w-4 h-4 text-luxGold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+          </svg>
+          <span>Alleppey Motor Show on Instagram</span>
+        </a>
+        <a
+          href="https://www.google.com/maps/place/College+of+Engineering+and+Management+Punnapra/@9.4616645,76.3306813,561m/data=!3m1!1e3!4m6!3m5!1s0x3b0884cfb4ffd337:0xeff01b3ae43a991!8m2!3d9.4615534!4d76.3319795!16s%2Fg%2F11c3x8ggxm?entry=tts&g_ep=EgoyMDI2MDMxNS4wIPu8ASoASAFQAw%3D%3D&skid=270b193a-2a2e-41c6-8d29-a99ffefdc9be"
+          target="_blank" rel="noopener"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-mechOrange/60 hover:text-white transition"
+        >
+          <svg class="w-4 h-4 text-mechOrange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+          </svg>
+          <span>Find us: CAPE College, Punnapra</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- POSTER LIGHTBOX MODAL -->
+  <div id="posterModal" class="modal-backdrop fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" aria-hidden="true">
+    <div class="modal-card relative max-w-2xl w-full glass-panel rounded-3xl p-4 sm:p-5 border border-luxGold/40">
+      <button
+        id="closePosterModal"
+        class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-raceCrimson text-white font-bold text-xl flex items-center justify-center shadow-lg hover:scale-105 transition"
+        aria-label="Close Poster"
+      >
+        &times;
+      </button>
+      <div class="max-h-[82vh] overflow-auto rounded-2xl bg-obsidian flex items-center justify-center p-2">
+        <img
+          src="Painting_competition_poster_1.jpeg"
+          alt="Full-size AMS Drawing & Painting Competition 2026-27 (7th Edition) Poster"
+          class="max-h-[78vh] w-auto brand-logo-verbatim"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="logo-fallback w-full py-20 px-6 flex-col gap-2 text-luxGold">
+          <span class="text-lg">AMS DRAWING &amp; PAINTING POSTER</span>
+          <span class="text-xs text-slate-400 font-sans tracking-normal">Keep Painting_competition_poster.jpg in the same folder as index.html</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AMS 2027 POSTER LIGHTBOX MODAL -->
+  <div id="amsPosterModal" class="modal-backdrop fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" aria-hidden="true">
+    <div class="modal-card relative max-w-2xl w-full glass-panel rounded-3xl p-4 sm:p-5 border border-luxGold/40">
+      <button
+        id="closeAmsPosterModal"
+        class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-raceCrimson text-white font-bold text-xl flex items-center justify-center shadow-lg hover:scale-105 transition"
+        aria-label="Close AMS 2027 Poster"
+      >
+        &times;
+      </button>
+      <div class="max-h-[82vh] overflow-auto rounded-2xl bg-obsidian flex items-center justify-center p-2">
+        <img
+          src="Alleppey Motor Show 2027.png"
+          alt="Full-size Alleppey Motor Show 2027 Poster"
+          class="max-h-[78vh] w-auto brand-logo-verbatim"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="logo-fallback w-full py-20 px-6 flex-col gap-2 text-luxGold">
+          <span class="text-lg">ALLEPPEY MOTOR SHOW 2027 POSTER</span>
+          <span class="text-xs text-slate-400 font-sans tracking-normal">Keep Alleppey Motor Show 2027.png in the same folder as index.html</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MECHVERSE EVENT IMAGE LIGHTBOX MODAL -->
+  <div id="eventImgModal" class="modal-backdrop fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" aria-hidden="true">
+    <div class="modal-card relative max-w-4xl w-full glass-panel rounded-3xl p-3 sm:p-4 border border-mechOrange/40">
+      <button
+        id="closeEventImgModal"
+        class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-raceCrimson text-white font-bold text-xl flex items-center justify-center shadow-lg hover:scale-105 transition"
+        aria-label="Close image"
+      >
+        &times;
+      </button>
+      <div class="max-h-[82vh] overflow-auto rounded-2xl bg-obsidian flex items-center justify-center">
+        <img id="eventImgModalImg" src="" alt="" class="max-h-[78vh] w-auto max-w-full block" />
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTRATION & DIGITAL ENTRY PASS MODAL -->
+  <div id="regModal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" aria-hidden="true">
+    <div class="modal-card w-full max-w-lg glass-panel rounded-3xl p-6 sm:p-7 border border-luxGold/35 relative">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="h-10 shrink-0 rounded-lg bg-obsidian/80 border border-luxGold/35 px-2 py-1 flex items-center">
+            <img
+              src="Alleppey_Motor_Show_Logo_1.png"
+              alt="Alleppey Motor Show Logo"
+              class="h-full w-auto brand-logo-verbatim"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span class="logo-fallback px-2 py-0.5 text-[10px] text-luxGold">AMS</span>
+          </div>
+          <h3 class="font-display font-black text-base sm:text-lg text-white uppercase tracking-wider truncate">Digital Pass Registration</h3>
+        </div>
+        <button
+          id="closeRegModal"
+          class="w-9 h-9 rounded-full bg-obsidian/80 border border-white/15 text-slate-300 hover:bg-raceCrimson hover:text-white flex items-center justify-center transition text-lg"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="regForm" class="space-y-4">
+        <div>
+          <label class="block font-sub text-xs uppercase tracking-widest text-slate-400 mb-1.5">Full Name</label>
+          <input
+            type="text"
+            id="regName"
+            required
+            placeholder="Enter participant name"
+            class="w-full px-4 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 focus:border-mechOrange focus:outline-none text-white text-sm"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-sub text-xs uppercase tracking-widest text-slate-400 mb-1.5">Phone Number</label>
+            <input
+              type="tel"
+              id="regPhone"
+              required
+              placeholder="10-digit mobile number"
+              class="w-full px-4 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 focus:border-mechOrange focus:outline-none text-white text-sm"
+            />
+          </div>
+          <div>
+            <label class="block font-sub text-xs uppercase tracking-widest text-slate-400 mb-1.5">School / College</label>
+            <input
+              type="text"
+              id="regOrg"
+              required
+              placeholder="Institution name"
+              class="w-full px-4 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 focus:border-mechOrange focus:outline-none text-white text-sm"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-sub text-xs uppercase tracking-widest text-slate-400 mb-1.5">Select Event</label>
+          <select
+            id="regEvent"
+            class="w-full px-4 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 focus:border-mechOrange focus:outline-none text-white text-sm"
+          >
+            <option value="AMS Drawing & Painting Competition 2026-27 (7th Edition)">AMS Drawing &amp; Painting Competition 2026-27 (7th Edition)</option>
+            <option value="Mechverse Tech Fest">Mechverse Tech Fest</option>
+            <option value="Auto Expo & Stunt Zone">Auto Expo &amp; Stunt Zone</option>
+          </select>
+        </div>
+
+        <!-- Dynamic Group Selector for Drawing & Painting Competition -->
+        <div id="groupSelectorWrap">
+          <label class="block font-sub text-xs uppercase tracking-widest text-luxGold mb-1.5">Select Group (7th Edition)</label>
+          <select
+            id="regGroup"
+            class="w-full px-4 py-2.5 rounded-xl bg-obsidian/80 border border-luxGold/40 focus:border-luxGold focus:outline-none text-white text-sm"
+          >
+            <option value="Group 1 – LKG and UKG">Group 1 – LKG and UKG</option>
+            <option value="Group 2 – 1, 2, & 3">Group 2 – 1, 2, &amp; 3</option>
+            <option value="Group 3 – 4, 5, 6, 7">Group 3 – 4, 5, 6, 7</option>
+            <option value="Group 4 – 8, 9, 10">Group 4 – 8, 9, 10</option>
+            <option value="Group 5 – 11, 12 & College">Group 5 – 11, 12 &amp; College</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          class="metallic-btn w-full py-3.5 rounded-xl font-display font-black text-xs uppercase tracking-widest text-white mt-2"
+        >
+          Generate Digital Entry Pass
+        </button>
+      </form>
+
+      <!-- Instant Digital Entry Pass Preview -->
+      <div id="passPreview" class="hidden space-y-5">
+        <div class="rounded-2xl bg-gradient-to-br from-darkSlate via-obsidian to-darkSlate border border-luxGold/50 p-5 relative overflow-hidden">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1.5 min-w-0">
+              <div class="font-sub text-[11px] uppercase tracking-[0.2em] text-luxGold font-bold">Confirmed Entry Pass</div>
+              <div id="passName" class="font-display font-black text-lg text-white truncate">Participant</div>
+              <div id="passEvent" class="font-sub text-sm text-mechOrange font-bold"></div>
+              <div id="passGroup" class="font-sub text-xs text-slate-300"></div>
+              <div class="pt-2 font-mono text-xs text-luxGold">
+                PASS ID: <span id="passId" class="font-bold"></span>
+              </div>
+            </div>
+            <!-- Stylised QR-like SVG -->
+            <div class="w-20 h-20 shrink-0 rounded-xl bg-white p-1.5 flex items-center justify-center">
+              <svg viewBox="0 0 36 36" class="w-full h-full" aria-label="Entry Pass QR">
+                <rect x="2" y="2" width="10" height="10" fill="#0B0E13"/>
+                <rect x="4" y="4" width="6" height="6" fill="#FFFFFF"/>
+                <rect x="5" y="5" width="4" height="4" fill="#0B0E13"/>
+                <rect x="24" y="2" width="10" height="10" fill="#0B0E13"/>
+                <rect x="26" y="4" width="6" height="6" fill="#FFFFFF"/>
+                <rect x="27" y="5" width="4" height="4" fill="#0B0E13"/>
+                <rect x="2" y="24" width="10" height="10" fill="#0B0E13"/>
+                <rect x="4" y="26" width="6" height="6" fill="#FFFFFF"/>
+                <rect x="5" y="27" width="4" height="4" fill="#0B0E13"/>
+                <rect x="15" y="3" width="3" height="3" fill="#0B0E13"/>
+                <rect x="19" y="6" width="3" height="3" fill="#0B0E13"/>
+                <rect x="15" y="12" width="6" height="3" fill="#E11D38"/>
+                <rect x="3" y="15" width="6" height="3" fill="#0B0E13"/>
+                <rect x="12" y="18" width="9" height="3" fill="#0B0E13"/>
+                <rect x="24" y="15" width="4" height="6" fill="#0B0E13"/>
+                <rect x="30" y="18" width="4" height="4" fill="#FF6A2B"/>
+                <rect x="15" y="24" width="4" height="4" fill="#0B0E13"/>
+                <rect x="21" y="27" width="6" height="6" fill="#0B0E13"/>
+                <rect x="29" y="25" width="5" height="9" fill="#0B0E13"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <button
+            onclick="resetRegModal()"
+            class="flex-1 py-3 rounded-xl bg-darkSlate border border-white/15 hover:border-luxGold text-white font-display font-bold text-xs uppercase tracking-wider transition"
+          >
+            New Pass
+          </button>
+          <button
+            onclick="closeRegModalFn()"
+            class="flex-1 metallic-btn py-3 rounded-xl text-white font-display font-bold text-xs uppercase tracking-wider"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPTS -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // 2. Poster Lightbox Modal
+    const posterModal = document.getElementById('posterModal');
+    const closePosterModal = document.getElementById('closePosterModal');
+    function openPosterModal() {
+      posterModal.classList.add('active');
+      posterModal.setAttribute('aria-hidden', 'false');
+    }
+    function closePosterModalFn() {
+      posterModal.classList.remove('active');
+      posterModal.setAttribute('aria-hidden', 'true');
+    }
+    closePosterModal.addEventListener('click', closePosterModalFn);
+    posterModal.addEventListener('click', (e) => {
+      if (e.target === posterModal) closePosterModalFn();
+    });
+
+    // 2b. AMS 2027 Poster Lightbox Modal
+    const amsPosterModal = document.getElementById('amsPosterModal');
+    const closeAmsPosterModal = document.getElementById('closeAmsPosterModal');
+    function openAmsPosterModal() {
+      amsPosterModal.classList.add('active');
+      amsPosterModal.setAttribute('aria-hidden', 'false');
+    }
+    function closeAmsPosterModalFn() {
+      amsPosterModal.classList.remove('active');
+      amsPosterModal.setAttribute('aria-hidden', 'true');
+    }
+    closeAmsPosterModal.addEventListener('click', closeAmsPosterModalFn);
+    amsPosterModal.addEventListener('click', (e) => {
+      if (e.target === amsPosterModal) closeAmsPosterModalFn();
+    });
+
+    // 2c. Mechverse event image lightbox
+    const eventImgModal = document.getElementById('eventImgModal');
+    const eventImgModalImg = document.getElementById('eventImgModalImg');
+    function openEventImg(el) {
+      eventImgModalImg.src = el.getAttribute('data-full');
+      eventImgModalImg.alt = el.getAttribute('data-title') || '';
+      eventImgModal.classList.add('active');
+      eventImgModal.setAttribute('aria-hidden', 'false');
+    }
+    function closeEventImgFn() {
+      eventImgModal.classList.remove('active');
+      eventImgModal.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('closeEventImgModal').addEventListener('click', closeEventImgFn);
+    eventImgModal.addEventListener('click', (e) => {
+      if (e.target === eventImgModal) closeEventImgFn();
+    });
+
+    // 3. Registration Modal & Digital Entry Pass Generator
+    const regModal = document.getElementById('regModal');
+    const closeRegModal = document.getElementById('closeRegModal');
+    const regForm = document.getElementById('regForm');
+    const regEvent = document.getElementById('regEvent');
+    const groupSelectorWrap = document.getElementById('groupSelectorWrap');
+    const passPreview = document.getElementById('passPreview');
+
+    function syncGroupVisibility() {
+      const isPainting = regEvent.value.includes('Drawing & Painting');
+      groupSelectorWrap.style.display = isPainting ? 'block' : 'none';
+    }
+    regEvent.addEventListener('change', syncGroupVisibility);
+
+    function openRegModal(eventName) {
+      if (eventName) {
+        regEvent.value = eventName;
+      }
+      syncGroupVisibility();
+      regForm.classList.remove('hidden');
+      passPreview.classList.add('hidden');
+      regModal.classList.add('active');
+      regModal.setAttribute('aria-hidden', 'false');
+    }
+    function closeRegModalFn() {
+      regModal.classList.remove('active');
+      regModal.setAttribute('aria-hidden', 'true');
+    }
+    function resetRegModal() {
+      regForm.reset();
+      syncGroupVisibility();
+      regForm.classList.remove('hidden');
+      passPreview.classList.add('hidden');
+    }
+    closeRegModal.addEventListener('click', closeRegModalFn);
+    regModal.addEventListener('click', (e) => {
+      if (e.target === regModal) closeRegModalFn();
+    });
+
+    regForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim() || 'Participant';
+      const selectedEvent = regEvent.value;
+      const selectedGroup = document.getElementById('regGroup').value;
+      const passId = 'CEMP-AMS-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('passName').textContent = name;
+      document.getElementById('passEvent').textContent = selectedEvent;
+      document.getElementById('passGroup').textContent = selectedEvent.includes('Drawing & Painting')
+        ? selectedGroup
+        : 'Venue: CEMP Campus, Alappuzha';
+      document.getElementById('passId').textContent = passId;
+
+      regForm.classList.add('hidden');
+      passPreview.classList.remove('hidden');
+    });
+
+    // Escape key closes modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePosterModalFn();
+        closeAmsPosterModalFn();
+        closeEventImgFn();
+        closeRegModalFn();
+      }
+    });
+
+    // 4. 3D Tilt Hover Effect for Cards
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y / rect.height) - 0.5) * -6;
+        const rotateY = ((x / rect.width) - 0.5) * 6;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // 5. Floating Ember Particle Canvas
+    (function initEmbers() {
+      const canvas = document.getElementById('ember-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      const particles = [];
+      const count = 42;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createParticle() {
+        const colors = ['rgba(255,106,43,', 'rgba(255,204,31,', 'rgba(225,29,56,'];
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: -(Math.random() * 0.7 + 0.25),
+          alpha: Math.random() * 0.5 + 0.15,
+          color: colors[Math.floor(Math.random() * colors.length)],
+        };
+      }
+
+      function init() {
+        resize();
+        particles.length = 0;
+        for (let i = 0; i < count; i++) particles.push(createParticle());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `${p.color}${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('load', () => {
+        init();
+        animate();
+      });
+      if (document.readyState === 'complete') {
+        init();
+        animate();
+      }
+    })();
+  </script>
+</body>
+</html>
