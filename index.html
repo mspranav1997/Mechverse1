@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rHGVuDlLgDx5+vgML90wgpPg9DQQShEMiif9TD7mxzY='; style-src 'sha256-GqVodAXhpRDgxF+w4igf5zZTHU0dcK2UBdfeCJiipVs=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AZ8ObTfDWHBQ9opL7c26w8Fi2qULJqdBJENQUSNz5qY='; style-src 'sha256-GqVodAXhpRDgxF+w4igf5zZTHU0dcK2UBdfeCJiipVs=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CCEA Mechanical Event Centre | Alleppey Motor Show</title>
 
   
@@ -364,7 +364,7 @@ header>div>div:last-child{gap:6px}
             >
               <div class="w-full aspect-[3/4] flex items-center justify-center p-2 bg-obsidian">
                 <img decoding="async" loading="lazy"
-                  src="Painting_competition_poster_1.jpeg"
+                  src="Painting_competition_poster_1.webp"
                   alt="Official AMS Drawing & Painting Competition 2026-27 (7th Edition) Poster"
                   class="w-full h-full brand-logo-verbatim"
                 />
@@ -493,7 +493,7 @@ header>div>div:last-child{gap:6px}
               class="h-44 rounded-2xl bg-obsidian/80 border border-white/10 p-2 flex items-center justify-center cursor-pointer overflow-hidden"
             >
               <img decoding="async" loading="lazy"
-                src="Painting_competition_poster_1.jpeg"
+                src="Painting_competition_poster_1.webp"
                 alt="AMS Drawing & Painting Competition Poster"
                 class="h-full w-auto brand-logo-verbatim"
               />
@@ -1040,7 +1040,7 @@ for (const img of document.images) {
 function showPoster(card) {
   const image = card.querySelector('img');
   const file = image.getAttribute('src');
-  if (!/^[a-z0-9 _.-]+\.(png|jpe?g)$/i.test(file)) return;
+  if (!/^[a-z0-9 _.-]+\.(png|jpe?g|webp)$/i.test(file)) return;
   one('#caption').textContent = photo.alt = image.alt;
   one('dialog p').hidden = true;
   link.hidden = false;
